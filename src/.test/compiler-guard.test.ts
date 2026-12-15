@@ -13,6 +13,10 @@ const HOOKS: Record<string, string[]> = {
 	'focus-trap/model.ts': ['useFocusTrap'],
 	'outside-pointer/model.ts': ['useOutsidePointer'],
 	'floating/model.ts': ['useFloating'],
+	'drag/model.ts': ['useDrag'],
+	'window-frame/model.ts': ['useWindowFrame'],
+	'pan-zoom/model.ts': ['usePanZoom'],
+	'virtualizer/model.ts': ['useVirtualizer'],
 };
 
 describe("'use no memo' nos hooks", () => {
