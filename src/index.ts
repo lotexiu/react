@@ -5,6 +5,7 @@
 export { useDrag } from './drag/model'
 export { useFloating } from './floating/model'
 export { useFocusTrap } from './focus-trap/model'
+export { useLayer } from './layer/model'
 export { useOutsidePointer } from './outside-pointer/model'
 export { usePanZoom } from './pan-zoom/model'
 export { useTracked, usePart } from './part/model'

@@ -17,6 +17,7 @@ const HOOKS: Record<string, string[]> = {
 	'window-frame/model.ts': ['useWindowFrame'],
 	'pan-zoom/model.ts': ['usePanZoom'],
 	'virtualizer/model.ts': ['useVirtualizer'],
+	'layer/model.ts': ['useLayer'],
 };
 
 describe("'use no memo' nos hooks", () => {
