@@ -1,6 +1,6 @@
 {
   "name": "@lotexiu/react",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
   "license": "MIT",
   "repository": {
@@ -39,7 +39,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm clean && pnpm docs:check && vite build && tsc -p tsconfig.json && pnpm dist:prepare",
+    "build": "pnpm clean && pnpm docs:check && vite build && tsc -p tsconfig.json --declarationMap false && tsx --tsconfig ../typescript/tsconfig.json ../typescript/src/.scripts/publish/declaration-extensions.ts && pnpm dist:prepare",
     "clean": "rm -rf dist",
     "check-types": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
@@ -50,9 +50,9 @@
     "release": "pnpm build && npm publish ./dist --access public"
   },
   "peerDependencies": {
-    "@lotexiu/typescript": "^2.0.0",
+    "@lotexiu/typescript": "^3.0.0",
     "react": ">=18",
-    "@lotexiu/dom": "^1.0.0"
+    "@lotexiu/dom": "^2.0.0"
   },
   "devDependencies": {
     "@lotexiu/typescript": "workspace:*",
