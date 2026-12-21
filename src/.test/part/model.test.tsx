@@ -16,8 +16,9 @@ afterEach(() => act(() => root.unmount()));
 
 describe('ReactPropsUtils.from', () => {
 	it('renames attributes React spells differently, turns presence into booleans and drops undefined', () => {
-		expect(ReactPropsUtils.from({ tabindex: 0, for: 'name', readonly: '', autocomplete: 'off', hidden: undefined, 'aria-checked': 'true', 'data-state': 'on' })).toEqual({
+		expect(ReactPropsUtils.from({ tabindex: 0, for: 'name', readonly: '', autocomplete: 'off', inputmode: 'decimal', hidden: undefined, 'aria-checked': 'true', 'data-state': 'on' })).toEqual({
 			autoComplete: 'off',
+			inputMode: 'decimal',
 			tabIndex: 0,
 			htmlFor: 'name',
 			readOnly: true,

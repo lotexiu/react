@@ -9,6 +9,7 @@ const REACT_ATTRIBUTE_NAMES: Readonly<Record<string, string>> = {
 	maxlength: 'maxLength',
 	minlength: 'minLength',
 	autocomplete: 'autoComplete',
+	inputmode: 'inputMode',
 	class: 'className',
 };
 
