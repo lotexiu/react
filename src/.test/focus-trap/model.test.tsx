@@ -44,6 +44,26 @@ describe('useFocusTrap', () => {
 		act(() => setOpen(false));
 		expect(document.activeElement?.id).toBe('outside');
 	});
+
+	it('keeps the autoFocus element focused and still gives the focus back to the opener', () => {
+		let setOpen: (open: boolean) => void = () => undefined;
+		function Panel() {
+			const container = useRef<HTMLDivElement>(null);
+			useFocusTrap(container, true);
+			return createElement('div', { ref: container }, createElement('button', { id: 'close' }), createElement('input', { id: 'search', autoFocus: true }));
+		}
+		function Page() {
+			const [open, setter] = useState(false);
+			setOpen = setter;
+			return createElement('div', null, createElement('button', { id: 'opener' }), open ? createElement(Panel) : null);
+		}
+		act(() => root.render(createElement(Page)));
+		host.querySelector<HTMLButtonElement>('#opener')!.focus();
+		act(() => setOpen(true));
+		expect(document.activeElement?.id).toBe('search');
+		act(() => setOpen(false));
+		expect(document.activeElement?.id).toBe('opener');
+	});
 });
 
 describe('useOutsidePointer', () => {
